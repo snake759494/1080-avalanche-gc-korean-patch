@@ -1,10 +1,10 @@
 {
- "version": "v1.5",
- "date": "2026-12-02",
+ "version": "v1.6",
+ "date": "2026-12-03",
  "game": "1080 Avalanche (USA) / GTEE01 / GameCube (ISO)",
- "asset": "1080_Avalanche_GC_KO_v1.5.xdelta",
- "asset_size": 11505434,
- "asset_sha256": "ccc670cc91756fcdee0b9108b631c2c2adfb596cc5327394726a2f7fc77585ed",
+ "asset": "1080_Avalanche_GC_KO_v1.6.xdelta",
+ "asset_size": 11505353,
+ "asset_sha256": "6cc48f56e73d177c48ad202bc3bdbd3094eda8f6d96e26ed73f192953836edc7",
  "xdelta_options": "xdelta3 -e -0 -S none (no compression, no secondary compression)",
  "source_iso_size": 1459978240,
  "source_iso_md5": "dd2a3befbcb26481ba5edd203e470174",
@@ -12,7 +12,7 @@
  "source_iso_sha256": "957bff1440e5fc7f4e2f56e834d53056aecef2493914d5babbdfc3f298a39e12",
  "source_rvz_md5": "078ed141a685e4c3066707d8098e5cfa",
  "output_iso_size": 1459978240,
- "output_iso_md5": "cdea05d059af3bbd4b0d3a7a54c18889",
- "output_iso_sha1": "cc3287d5816ac8f35d6282d867c5d1ea3ffa53ef",
- "output_iso_sha256": "12ae67ce4329604c5dc066cff40ce477653c67e4191f4a7dc174db03c152beb0"
+ "output_iso_md5": "2e1b786487bf687a4c9482dc86e90427",
+ "output_iso_sha1": "b3770376f911f1fd688e4d91969e73f72214cbd5",
+ "output_iso_sha256": "2c6d34d099a70dd4111e516784cfad812d4ba5a8c02ce386531235762112ccf8"
 }
