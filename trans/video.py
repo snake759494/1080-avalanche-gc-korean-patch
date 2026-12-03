@@ -8,7 +8,7 @@ VIDEOS = {
     # 오프닝(어트랙트) 영상 끝 로고 아래에 한글 제목
     '1080Data/e3movie.thp': [(3785, 3921, '1080° 아발란체', 'logo')],
     # 뮤직비디오 첫머리에 곡 정보
-    '1080Data/choke-video.thp': [(45, 255, '카터라이즈 「Choke」\n뮤직비디오', 'sub')],
+    '1080Data/choke-video.thp': [(45, 255, '카터라이즈 「Choke」 뮤직비디오', 'sub')],
 }
 
 
@@ -21,7 +21,7 @@ def render(im, text, kind, i, a, b):
     else:
         fade = 15
         alpha = min(1.0, (i - a) / fade, (b - i) / fade)
-        box, size = (0, 424, 640, 470), 22
+        box, size = (0, 418, 640, 448), 20
     if alpha <= 0.02:
         return None
     layer = Image.new('RGBA', im.size, (0, 0, 0, 0))

@@ -77,10 +77,6 @@ DOL_STRINGS = {  # 주소: (원문 길이, 원문 SHA-1 앞 12자, 한국어)
     0x801fb45c: (14, '5c92bdb303a3', '게이트 챌린지'),
     0x801fb46c: (10, 'c4341f3e6f9a', '타임 트라이얼'),
     0x801fb478: (12, 'edc22d242f0d', '트릭 어택'),
-    0x801add58: (16, '57868ed50cdd', '캐릭터 변경'),
-    0x801add6c: (12, '2181867f0cff', '보드 변경'),
-    0x801add7c: (13, '256402aaf20d', '코스 변경'),
-    0x801add8c: (8, '2e02623966f9', '계속하기'),
     0x801b3584: (13, '256402aaf20d', '코스 변경'),
     0x801b3594: (16, '57868ed50cdd', '캐릭터 변경'),
     0x801b35a8: (12, '2181867f0cff', '보드 변경'),
@@ -90,8 +86,6 @@ DOL_STRINGS = {  # 주소: (원문 길이, 원문 SHA-1 앞 12자, 한국어)
     0x801b3b0c: (24, '41b13aaba492', '%s 모드 해금!'),
     0x801b3b34: (17, '95e554210c75', '%s 챌린지 패스'),
     0x801b3b94: (18, '750bf2315c7f', '%s 파이널 챌린지'),
-    0x801b3bf0: (12, 'a525f885e521', '실격'),
-    0x801b40c8: (12, 'a525f885e521', '실격'),
 }
 PIN = sorted(set(''.join(HANGUL.findall(''.join(v[-1] for v in DOL_STRINGS.values()))))) + [' ']
 CMAPS = {}
@@ -167,6 +161,25 @@ def step_geo():
 
 
 # ---------- step 2: main.dol
+# 일시정지 메뉴: 0x801add98 표는 화면 요소 이름 검색(strstr)과 표시 글자를 겸한다.
+# 이름은 영어 그대로 두고, 표시 글자만 새 표(0x801add60)에서 읽게 한다.
+PAUSE_TEXT = ['캐릭터 변경', '보드 변경', '코스 변경']
+
+
+def pause_text(D, pmap):
+    s = [atlas.encode(t.replace(' ', ' '), pmap) for t in PAUSE_TEXT]
+    assert len(s[0]) < 8 and len(s[1]) < 8 and len(s[2]) < 8
+    o = D.a2o(0x801add58)
+    D.d[o:o + 8] = s[0] + bytes(8 - len(s[0]))
+    struct.pack_into('>III', D.d, o + 8, 0x801add58, 0x801add6c, 0x801add74)
+    o = D.a2o(0x801add6c)
+    D.d[o:o + 16] = s[1] + bytes(8 - len(s[1])) + s[2] + bytes(8 - len(s[2]))
+    for a in (0x8009a478, 0x8009ba24, 0x8009ba4c):  # lwz r4,0x40(r4) -> lwz r4,8(r4)
+        o = D.a2o(a)
+        assert struct.unpack_from('>I', D.d, o)[0] == 0x80840040, hex(a)
+        struct.pack_into('>I', D.d, o, 0x80840008)
+
+
 def step_dol():
     D = Dol(os.path.join(ORIG, 'sys', 'main.dol'))
     fontpatch.apply(D)
@@ -183,6 +196,7 @@ def step_dol():
         kb = atlas.encode(ko, pmap)
         assert len(kb) <= n
         D.d[o:o + n + 1] = kb + bytes(n + 1 - len(kb))
+    pause_text(D, pmap)
     putfile('sys/main.dol', D.d)
 
 

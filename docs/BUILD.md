@@ -36,7 +36,7 @@ python tools/py/images.py preview.png UI/ui.tpl  # 일부만
 배포 파일(압축 없음):
 
 ```bash
-xdelta3 -e -f -0 -S none -s work/original.iso '1080 Avalanche (Korean).iso' 1080_Avalanche_GC_KO_v1.6.xdelta
+xdelta3 -e -f -0 -S none -s work/original.iso '1080 Avalanche (Korean).iso' 1080_Avalanche_GC_KO_v1.7.xdelta
 ```
 
 결과 ISO의 해시가 README 표와 같으면 정상입니다.

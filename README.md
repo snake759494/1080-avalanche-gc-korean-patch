@@ -13,13 +13,13 @@
 - **동영상:** 오프닝(어트랙트) 영상 끝 로고 장면에 한글 제목, 뮤직비디오 첫머리에 곡 정보 자막을 넣었습니다.
 - **타이틀 로고:** 원래 로고를 가리지 않도록 아래에 작게 「1080° 아발란체」를 넣었습니다.
 
-현재 배포판은 **v1.6 (2026-12-03)**입니다.
+현재 배포판은 **v1.7 (2026-12-03)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/1080-avalanche-gc-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![타이틀](docs/images/02_title.png)
 
-릴리즈에 첨부한 파일은 한글패치 **1080_Avalanche_GC_KO_v1.6.xdelta** 하나입니다.
+릴리즈에 첨부한 파일은 한글패치 **1080_Avalanche_GC_KO_v1.7.xdelta** 하나입니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 디스크 이미지와 패치를 적용한 디스크 이미지
@@ -45,12 +45,12 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 | 원본 ISO SHA-1 | `09b059208054434df2dadf20b96292b8e11fa908` |
 | 원본 ISO SHA-256 | `957bff1440e5fc7f4e2f56e834d53056aecef2493914d5babbdfc3f298a39e12` |
 | (참고) RVZ로 받은 경우 RVZ MD5 | `078ed141a685e4c3066707d8098e5cfa` |
-| xdelta 파일 크기 | 11,505,353 바이트 |
-| xdelta SHA-256 | `6cc48f56e73d177c48ad202bc3bdbd3094eda8f6d96e26ed73f192953836edc7` |
+| xdelta 파일 크기 | 11,449,144 바이트 |
+| xdelta SHA-256 | `d7c07d028e240b75c98518a15facf3a49e0bb99bc34da8eb7d92170ed16d71a7` |
 | 적용 결과 ISO 크기 | 1,459,978,240 바이트 |
-| 적용 결과 ISO MD5 | `2e1b786487bf687a4c9482dc86e90427` |
-| 적용 결과 ISO SHA-1 | `b3770376f911f1fd688e4d91969e73f72214cbd5` |
-| 적용 결과 ISO SHA-256 | `2c6d34d099a70dd4111e516784cfad812d4ba5a8c02ce386531235762112ccf8` |
+| 적용 결과 ISO MD5 | `fd0d64182eb79abd55999be0895c6ada` |
+| 적용 결과 ISO SHA-1 | `bdee2c6833b462685b5009771887b78fbbe866df` |
+| 적용 결과 ISO SHA-256 | `d9d06b8defac829f172e9a598fa9d46987602193416fc9e105f24cf5e3c689b2` |
 
 원본 게임 파일은 사용자가 직접 준비해야 합니다.
 
@@ -79,13 +79,13 @@ Get-FileHash -Algorithm MD5 -LiteralPath '.\1080 Avalanche (USA).iso'
 
 ### 3. xdelta UI로 적용
 
-1. 릴리즈에서 `1080_Avalanche_GC_KO_v1.6.xdelta`를 받습니다.
+1. 릴리즈에서 `1080_Avalanche_GC_KO_v1.7.xdelta`를 받습니다.
 2. xdeltaUI의 **Apply Patch** 탭에서 Patch에 xdelta 파일, Source File에 원본 ISO, Output File에 새 이름(예: `1080 Avalanche (Korean).iso`)을 지정하고 **Patch!**를 누릅니다.
 
 명령줄에서는 다음과 같이 합니다.
 
 ```powershell
-.\xdelta3.exe -d -s '.\1080 Avalanche (USA).iso' '.\1080_Avalanche_GC_KO_v1.6.xdelta' '.\1080 Avalanche (Korean).iso'
+.\xdelta3.exe -d -s '.\1080 Avalanche (USA).iso' '.\1080_Avalanche_GC_KO_v1.7.xdelta' '.\1080 Avalanche (Korean).iso'
 ```
 
 ### 4. 실행
